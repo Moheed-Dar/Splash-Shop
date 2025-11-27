@@ -2,8 +2,9 @@ import { Button } from '@/components/ui/button';
 import { ProductCard } from '@/components/ProductCard';
 import { CartSidebar } from '@/components/CartSidebar';
 import { useCart } from '@/contexts/CartContext';
-import { products } from '@/data/products';
+import { products, categories } from '@/data/products';
 import { ShoppingCart, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import heroImage from '@/assets/hero-mehndi.jpg';
 
 const Index = () => {
@@ -60,6 +61,34 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Categories Section */}
+      <section className="container py-16">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold mb-4">Shop by Occasion</h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Find the perfect mehndi designs for your special moments
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {categories.map((category) => (
+            <Link key={category.id} to={`/category/${category.id}`}>
+              <div className="group relative overflow-hidden rounded-lg border bg-card hover:shadow-lg transition-all duration-300">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="relative p-6 space-y-3">
+                  <Sparkles className="h-8 w-8 text-primary" />
+                  <h3 className="text-xl font-semibold">{category.name}</h3>
+                  <p className="text-muted-foreground text-sm">{category.description}</p>
+                  <Button variant="outline" className="w-full mt-4">
+                    View Collection
+                  </Button>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Products Section */}
       <section className="container py-16">
         <div className="text-center mb-12">
@@ -70,9 +99,17 @@ const Index = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {products.map((product) => (
+          {products.filter(p => p.category === 'all').map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
+        </div>
+        
+        <div className="text-center mt-12">
+          <Link to="/category/bridal">
+            <Button size="lg" variant="outline">
+              View All Categories
+            </Button>
+          </Link>
         </div>
       </section>
 
